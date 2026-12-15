@@ -1,0 +1,119 @@
+==============================================================================
+TP1 TSI - RESPOSTAS CONCISAS PARA COLAR NO NOTEBOOK (estilo TP de 1h30)
+==============================================================================
+
+
+==============================================================================
+0. CÉLULA DO BINÔME (célula vermelha "À compléter")
+==============================================================================
+<div class="alert alert-danger" style="margin-top: 0px">
+
+Compte-rendu rédigé par ZAMPIROLLI et TAN, groupe ..., 2026-2027.
+
+</div>
+
+
+==============================================================================
+1. CÉLULA "Réponse question 1"
+==============================================================================
+<div class="alert alert-warning" style="margin-top: 0px">
+Réponse question 1:
+
+Le signal $x(t) = \sin(2\pi f_0 t) + \sin(2\pi f_1 t)$ est un signal :
+
+- **déterministe**, **à temps continu** (analogique), réel et borné ($|x(t)| \leq 2$) ;
+- **à puissance moyenne finie** (et d'énergie infinie sur $\mathbb{R}$) : comme $f_0 \neq f_1$, le terme croisé est de moyenne nulle et sa puissance moyenne vaut $P_x = \frac{1}{2} + \frac{1}{2} = 1 < +\infty$ ;
+- **périodique** lorsque $\frac{f_0}{f_1} \in \mathbb{Q}$ (sinon quasi-périodique). Pour $f_0 = 32$ Hz et $f_1 = 200$ Hz, $\frac{f_0}{f_1} = \frac{32}{200} = \frac{4}{25} \in \mathbb{Q}$, donc $x(t)$ est périodique de fréquence fondamentale $\mathrm{PGCD}(32, 200) = 8$ Hz, soit de période $T_0 = 0{,}125$ s.
+
+</div>
+
+
+==============================================================================
+2. CÉLULA "Réponse question 2"
+==============================================================================
+<div class="alert alert-warning" style="margin-top: 0px">
+Réponse question 2:
+
+Avec une période d'échantillonnage $T_e = \frac{1}{F_e}$, la durée d'acquisition associée à $N$ échantillons est :
+$$T = N T_e = \frac{N}{F_e}$$
+*(le dernier échantillon étant prélevé à $t_{N-1} = \frac{N-1}{F_e}$).*
+
+Pour $N = 512$ et $F_e = 512$ Hz, on a donc $T = \frac{512}{512} = 1$ s.
+
+</div>
+
+
+==============================================================================
+3. CÉLULA "Réponse question 3"
+==============================================================================
+<div class="alert alert-warning" style="margin-top: 0px">
+Réponse question 3:
+
+Un filtre **RIF** (*Réponse Impulsionnelle Finie*) est un filtre numérique linéaire invariant dans le temps dont la réponse impulsionnelle est de support fini. Sa relation entrée-sortie est **non récursive** : la sortie $y[n] = \sum_{i=0}^{I-1} b[i] x[n-i]$ ne dépend que des échantillons présents et passés de l'entrée.
+
+Contrairement à un filtre **RII** (qui est récursif, dépend aussi des sorties passées et possède une réponse impulsionnelle infinie) :
+- un filtre RIF causal est **toujours stable** (BIBO-stable), alors qu'un filtre RII peut être instable (ses pôles doivent rester dans le cercle unité) ;
+- un filtre RIF peut facilement avoir une **phase exactement linéaire** (coefficients symétriques), contrairement à un filtre RII causal ;
+- en revanche, à gabarit équivalent, un filtre RIF nécessite un **ordre (et un nombre de coefficients) beaucoup plus élevé** qu'un filtre RII.
+
+</div>
+
+
+==============================================================================
+4. CÉLULA "Réponse question 4"
+==============================================================================
+<div class="alert alert-warning" style="margin-top: 0px">
+Réponse question 4:
+
+La réponse impulsionnelle $h[n]$ est la sortie $y[n]$ obtenue pour une entrée $x[n] = \delta[n]$ ($\delta[0] = 1$ et $\delta[n] = 0$ pour $n \neq 0$) :
+$$h[n] = \sum_{i=0}^{I-1} b[i]\,\delta[n - i] = \begin{cases} b[n] & \text{si } 0 \leq n \leq I - 1, \\ 0 & \text{sinon.} \end{cases}$$
+
+La réponse impulsionnelle d'un filtre RIF est donc directement donnée par la suite finie de ses coefficients $(b[n])_{0 \leq n \leq I-1}$.
+
+</div>
+
+
+==============================================================================
+5. CÉLULA "Réponse question 5"
+==============================================================================
+<div class="alert alert-warning" style="margin-top: 0px">
+Réponse question 5:
+
+- **Causalité et réalisabilité** : le filtre est **causal** car sa réponse impulsionnelle est nulle pour $t < 0$ ($h[n] = 0$ pour $n < 0$, la sortie ne dépend pas du futur). Il est également **réalisable** car il est causal, stable (tout filtre RIF est automatiquement BIBO-stable) et ne comporte qu'un nombre fini de coefficients ($I = 46$, ordre $45$).
+- **Analyse de $\Gamma_y(\nu)$ et conformité au gabarit** : en entrée, $\Gamma_x(\nu)$ présente deux pics de même niveau ($\approx +17$ dB) à $f_0 = 32$ Hz (bande passante) et $f_1 = 200$ Hz (bande coupée). En sortie, la composante à $32$ Hz est bien conservée ($\approx +16{,}6$ dB) tandis que celle à $200$ Hz est fortement atténuée ($\approx -38{,}6$ dB, soit une atténuation de plus de $55$ dB, supérieure aux $40$ dB imposés). On observe aussi un léger élargissement spectral autour de $32$ Hz lié au régime transitoire du filtre sur une durée finie. Le comportement est donc bien conforme au gabarit passe-bas.
+
+</div>
+
+
+==============================================================================
+6. CÉLULA "Réponse question 6"
+==============================================================================
+<div class="alert alert-warning" style="margin-top: 0px">
+Réponse question 6:
+
+- **Ordres minimums pour respecter le gabarit** (ordre $= I - 1$) :
+  - `firwin` : $I = 63$ coefficients (ordre $62$) ;
+  - `remez` : $I = 73$ coefficients (ordre $72$) ;
+  - `firls` : $I = 89$ coefficients (ordre $88$).
+- **Évolution avec l'ordre** : quand l'ordre augmente, la bande de transition devient plus étroite (pente plus raide), les ondulations en bande passante diminuent et l'atténuation en bande coupée s'améliore. En contrepartie, le nombre de lobes augmente et la pente de la phase linéaire devient plus forte (retard de groupe plus élevé).
+- **Comparaison des filtres** : tous ont une phase linéaire dans la bande passante. `firwin` (fenêtre de Hamming) a une bande passante plate à $0$ dB et des lobes qui décroissent vite en bande coupée ; `firls` (moindres carrés, norme $\ell_2$) présente un dépassement plus important aux bords des bandes (phénomène de Gibbs), ce qui augmente son ordre minimal ; `remez` (norme $\ell_\infty$) répartit l'erreur uniformément avec des ondulations d'amplitude constante (*equiripple*).
+- **Filtre le plus adapté** : dans les conditions exactes du notebook, `firwin` est le plus adapté car il respecte le gabarit avec le moins de coefficients ($I = 63$), un gain unitaire ($0$ dB) en bande passante et une très bonne atténuation en haute fréquence. En général (à gabarit et gain identiques), `remez` est le filtre RIF optimal en norme $\ell_\infty$ et reste nettement plus efficace que `firls` ($73$ contre $89$).
+
+</div>
+
+
+==============================================================================
+7. CÉLULA "Réponse question 7"
+==============================================================================
+<div class="alert alert-warning" style="margin-top: 0px">
+Réponse question 7:
+
+- **Comparaison des filtres RII** :
+  - `butter` (ordre $14$, $I = 15,\, J = 15$) : réponse monotone et plate sans ondulation, mais transition la plus douce donc ordre le plus élevé ;
+  - `cheby1` (ordre $7$, $I = 8,\, J = 8$ non nuls, $9$ affichés via `sos2tf`) : ondulations en bande passante, mais décroissance monotone en bande coupée ;
+  - `cheby2` (ordre $7$) : comportement dual, plat en bande passante et ondulations (avec zéros de transmission) en bande coupée ;
+  - `ellip` (ordre $4$, $I = 5,\, J = 5$) : ondulations dans les deux bandes, ce qui donne la transition la plus raide et l'ordre minimal.
+- **Comparaison du nombre total de coefficients ($I + J$ vs RIF)** : les filtres RII nécessitent au total entre **$10$** (`ellip`) et **$30$** (`butter`) coefficients (environ $16$ à $18$ pour Chebyshev), contre **$63$ à $89$** coefficients pour les filtres RIF de la question 6 — soit **3 à 8 fois moins de coefficients**.
+- **Conclusion** : grâce à la récursivité, les filtres RII permettent de respecter un gabarit sélectif avec un ordre, un coût de calcul et un retard bien plus faibles que les filtres RIF. En contrepartie, leur phase n'est pas linéaire (distorsion de phase près de la coupure) et leur stabilité doit être contrôlée (pôles dans le cercle unité).
+
+</div>
